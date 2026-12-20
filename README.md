@@ -105,6 +105,13 @@ Narro's RSS feed supplies the list of posts, but it leaves out videos and many p
 * Initial release.
 
 ## Trump's Truth Release Notes
+### Version 1.2.0
+* Updated for the redesigned trumpstruth.org feed and its move to www.trumpstruth.org
+* Fixed image posts showing only a "View image" link
+* Media now comes straight from the feed, so the connector no longer fetches each post page (faster refreshes, no cache)
+* Quote posts embed the quoted post as a card
+* Re-Truths of other accounts show the original author
+* Deleted posts are labeled
 ### Version 1.1
 * Inline video playback with thumbnail preview
 * Image attachments (single and multi-image posts)

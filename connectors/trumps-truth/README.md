@@ -1,14 +1,15 @@
 # Trump's Truth — Tapestry Connector
 
-A custom Tapestry connector for Donald J. Trump's Truth Social posts, sourced from the [trumpstruth.org](https://trumpstruth.org) archive feed.
+A custom Tapestry connector for Donald J. Trump's Truth Social posts, sourced from the [trumpstruth.org](https://www.trumpstruth.org) archive feed.
 
 ## Features
 
 - Posts appear as social posts with Trump's profile avatar
-- Videos play inline in your timeline
-- Multiple images display as a gallery
+- Images and videos attached directly from the feed (multi-image posts show every image)
+- Quote posts show the quoted post as an embedded card, including its media
+- Re-Truths show the original author and are labeled "Re-Truthed"
 - Link posts include Open Graph preview cards
-- Re-Truths are labeled with a "Re-Truthed" annotation
+- Posts later deleted from Truth Social are labeled "Deleted from Truth Social"
 - Purple accent color
 
 ## Installation
@@ -20,6 +21,14 @@ A custom Tapestry connector for Donald J. Trump's Truth Social posts, sourced fr
 
 ## Release History
 
+### 1.2.0 (December 2026)
+- Updated for the redesigned trumpstruth.org feed and its move to www.trumpstruth.org
+- Fixed image posts showing only a "View image" link
+- Media now comes straight from the feed, so the connector no longer fetches each post page (faster refreshes, no cache)
+- Quote posts embed the quoted post as a card
+- Re-Truths of other accounts show the original author
+- Deleted posts are labeled
+
 ### 1.1.0 (April 2026)
 - Inline video playback with thumbnail preview
 - Image attachments (single and multi-image posts)
@@ -29,4 +38,3 @@ A custom Tapestry connector for Donald J. Trump's Truth Social posts, sourced fr
 - Media URL caching for fast subsequent loads
 - Empty media shard items correctly suppressed
 - Purple default feed color
-
