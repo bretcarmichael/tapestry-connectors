@@ -1,0 +1,14 @@
+{
+    "id": "com.fxtwitter.account",
+    "display_name": "X (Twitter) - Follow Account",
+    "service_name": "X",
+    "default_color": "blue",
+    "icon": "https://abs.twimg.com/icons/apple-touch-icon-192x192.png",
+    "item_style": "post",
+    "site": "https://api.fxtwitter.com",
+    "needs_verification": true,
+    "verify_variables": true,
+    "provides_attachments": true,
+    "minimum_app_version": "2.0",
+    "version": 6
+}

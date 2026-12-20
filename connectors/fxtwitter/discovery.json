@@ -1,0 +1,20 @@
+{
+    "input": [
+        {
+            "match": "/^@?([A-Za-z0-9_]{1,15})$/",
+            "url": "https://x.com/$1"
+        }
+    ],
+    "sites": [
+        "x.com",
+        "twitter.com",
+        "fxtwitter.com",
+        "fixupx.com"
+    ],
+    "url": [
+        {
+            "extract": "/^https?://(?:www\\.|mobile\\.)?(?:x|twitter|fxtwitter|fixupx)\\.com/(?!(?:i|home|search|explore|hashtag|settings|messages|notifications|intent|share)(?:[/?#]|$))([A-Za-z0-9_]{1,15})(?:[/?#]|$)/",
+            "variable": "account"
+        }
+    ]
+}

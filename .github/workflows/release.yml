@@ -1,0 +1,35 @@
+name: Release
+
+# Push a tag to publish a release, for example:
+#   git tag trumps-truth-1.2.0 && git push origin trumps-truth-1.2.0
+#
+# Every release attaches all four connectors, so these links always serve
+# the newest version of each one, whichever connector was released last:
+#   https://github.com/<owner>/<repo>/releases/latest/download/Narro.tapestry
+
+on:
+  push:
+    tags: ["*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: bash scripts/build.sh
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/*.tapestry \
+            --title "$GITHUB_REF_NAME" \
+            --generate-notes \
+            --latest

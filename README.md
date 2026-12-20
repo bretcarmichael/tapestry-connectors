@@ -5,6 +5,19 @@ Includes four connectors for IconFactory's excellent Tapestry app:
 * **Nitter:** Nitter lets you follow Twitter accounts inside of Tapestry. Visit a user's profile on Nitter, copy their RSS feed URL, and add it to Tapestry. When you want to visit the the actual post, you'll be navigated to the original post on Twitter. 
 * **Trump's Truth:** Follow posts made by POTUS on Truth Social. No textra work necessary. Install the connector, and add the feed.
 
+## Download
+
+Each link always gets the newest version of that connector:
+
+| Connector | Download |
+|---|---|
+| FxTwitter | [fxtwitter.tapestry](https://github.com/bretcarmichael/tapestry-connectors/releases/latest/download/fxtwitter.tapestry) |
+| Narro.info | [Narro.tapestry](https://github.com/bretcarmichael/tapestry-connectors/releases/latest/download/Narro.tapestry) |
+| Nitter | [nitter.tapestry](https://github.com/bretcarmichael/tapestry-connectors/releases/latest/download/nitter.tapestry) |
+| Trump's Truth | [TrumpsTruth.tapestry](https://github.com/bretcarmichael/tapestry-connectors/releases/latest/download/TrumpsTruth.tapestry) |
+
+Save the file to Files or iCloud Drive, then in Tapestry go to **Settings → Connectors → Add a Connector** and select it.
+
 ## FxTwitter for Tapestry — v1.0
 
 Follow public X (Twitter) accounts in [Tapestry](https://usetapestry.com) without an X login or API key. Posts are loaded through the free [FxTwitter API](https://docs.fxembed.com/api/introduction).
@@ -26,7 +39,7 @@ Follow public X (Twitter) accounts in [Tapestry](https://usetapestry.com) withou
 
 ### Installation
 
-1. Download `fxtwitter.tapestry` from the assets below.
+1. Download [`fxtwitter.tapestry`](https://github.com/bretcarmichael/tapestry-connectors/releases/latest/download/fxtwitter.tapestry).
 2. Save it to Files or iCloud Drive on your iPhone or iPad.
 3. In Tapestry, go to **Settings → Connectors → Add a Connector** and select the file.
 4. Create a feed with **X (Twitter) – Follow Account** and enter a handle.
@@ -65,7 +78,7 @@ The first public release of a [Tapestry](https://usetapestry.com) connector for 
 
 ### Installation
 
-1. Download **Narro.tapestry** from the assets below.
+1. Download [**Narro.tapestry**](https://github.com/bretcarmichael/tapestry-connectors/releases/latest/download/Narro.tapestry).
 2. Open it in Tapestry.
 3. Paste your Narro RSS feed URL when prompted. Tapestry checks the feed and fills in its name.
 
@@ -92,7 +105,7 @@ Narro's RSS feed supplies the list of posts, but it leaves out videos and many p
 * Initial release.
 
 ## Trump's Truth Release Notes
-## Version 1.1
+### Version 1.1
 * Inline video playback with thumbnail preview
 * Image attachments (single and multi-image posts)
 * Link preview cards with Open Graph data
@@ -101,5 +114,32 @@ Narro's RSS feed supplies the list of posts, but it leaves out videos and many p
 * Media URL caching for fast subsequent loads
 * Empty media shard items correctly suppressed
 * Purple default feed color
-## Version 1.0
+### Version 1.0
 * Initial release.
+
+## Development
+
+Each connector's source lives in its own folder under `connectors/`:
+
+```
+connectors/
+  fxtwitter/      → fxtwitter.tapestry
+  narro/          → Narro.tapestry
+  nitter/         → nitter.tapestry
+  trumps-truth/   → TrumpsTruth.tapestry
+scripts/build.sh  checks the source and builds dist/*.tapestry
+```
+
+**Build:** run `scripts/build.sh` to build all four, or `scripts/build.sh narro` for one. The script checks that each JSON file parses and that `plugin.js` is valid JavaScript (with Node.js installed), then zips the folder into `dist/`.
+
+**Test on a device:** every push builds the connectors on GitHub. Open the run under the **Actions** tab and download the `connectors` artifact.
+
+**Release:** bump `version` in the connector's `plugin-config.json`, add release notes above, then push a tag named after the connector and version:
+
+```
+git tag trumps-truth-1.2.0
+git push origin trumps-truth-1.2.0
+```
+
+The release workflow builds all four connectors and attaches them to the release, so the download links above always point to the newest version of each.
+
