@@ -1,0 +1,10 @@
+{
+	"inputs": [
+		{
+			"name": "site",
+			"type": "url",
+			"prompt": "Nitter Profile URL",
+			"placeholder": "https://nitter.net/tim_cook/rss"
+		}
+	]
+}

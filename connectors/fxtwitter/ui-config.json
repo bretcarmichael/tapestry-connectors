@@ -1,0 +1,33 @@
+{
+    "inputs": [
+        {
+            "name": "account",
+            "type": "text",
+            "prompt": "Handle",
+            "placeholder": "NASA"
+        },
+        {
+            "name": "includeReposts",
+            "type": "switch",
+            "prompt": "Include Reposts",
+            "value": "on"
+        },
+        {
+            "name": "includeQuotes",
+            "type": "switch",
+            "prompt": "Include Quotes",
+            "value": "on"
+        },
+        {
+            "name": "includeSelfReplies",
+            "type": "switch",
+            "prompt": "Include Threads (Replies to Self)",
+            "value": "on"
+        },
+        {
+            "name": "includeReplies",
+            "type": "switch",
+            "prompt": "Include Replies to Others"
+        }
+    ]
+}

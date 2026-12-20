@@ -1,0 +1,10 @@
+{
+	"inputs": [
+		{
+			"name": "site",
+			"type": "url",
+			"prompt": "Enter your Narro RSS feed URL",
+			"placeholder": "https://rss.narro.info/..."
+		}
+	]
+}

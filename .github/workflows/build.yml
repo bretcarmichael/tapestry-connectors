@@ -1,0 +1,24 @@
+name: Build
+
+# Checks and builds every connector on each push and pull request.
+# The built .tapestry files are kept as a downloadable workflow artifact,
+# so a change can be tried in Tapestry before it's released.
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: bash scripts/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: connectors
+          path: dist/*.tapestry

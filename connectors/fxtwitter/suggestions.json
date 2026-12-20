@@ -1,0 +1,14 @@
+{
+    "variables": [
+        {
+            "name": "account",
+            "value": "NASA",
+            "title": "NASA"
+        },
+        {
+            "name": "account",
+            "value": "SpaceX",
+            "title": "SpaceX"
+        }
+    ]
+}
